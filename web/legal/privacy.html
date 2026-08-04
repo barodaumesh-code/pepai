@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1a1a1a; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 18px; margin-top: 32px; }
+    .updated { color: #666; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1 id="app-name">Privacy Policy</h1>
+  <p class="updated">Last updated: <span id="date"></span></p>
+
+  <p>
+    This app helps you track compounds, doses, inventory, weight, symptoms, and sleep for your
+    own personal record-keeping. This policy explains what data we collect and how it's used.
+  </p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li>Account information (email address, or your Apple ID if you sign in with Apple)</li>
+    <li>Data you enter: compounds, vials, doses, schedules, weight, symptoms, sleep entries</li>
+    <li>Photos you attach to vials (stored privately, only accessible to you)</li>
+    <li>If you enable Apple Health sync: sleep data from HealthKit, only with your explicit permission</li>
+    <li>Chat messages you send to the in-app assistant (processed to generate a response; not used for any other purpose)</li>
+  </ul>
+
+  <h2>What we don't do</h2>
+  <ul>
+    <li>We do not sell your data to third parties</li>
+    <li>We do not share your health data with advertisers</li>
+    <li>We do not use your logged data to provide dosing recommendations — all values you enter remain yours to interpret</li>
+  </ul>
+
+  <h2>How data is stored</h2>
+  <p>
+    Your data is stored in a secured database with access restricted to your own account only,
+    enforced by row-level security. Photos are stored in a private storage bucket accessible
+    only via your authenticated session.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    You can request deletion of your account and all associated data at any time by contacting
+    us at <span id="support-email">support@example.com</span>.
+  </p>
+
+  <h2>Medical disclaimer</h2>
+  <p>
+    This app is a personal tracking tool only. It does not provide medical advice, diagnosis, or
+    treatment recommendations. Always consult a licensed healthcare provider regarding any
+    substance you use.
+  </p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: <span id="support-email-2">support@example.com</span></p>
+
+  <script>
+    document.getElementById('date').textContent = new Date().toLocaleDateString();
+    // Brand-driven values: replace at deploy time via env var substitution,
+    // or simply edit this file directly per brand before deploying to Vercel.
+    const APP_NAME = "{{APP_NAME}}";
+    const SUPPORT_EMAIL = "{{SUPPORT_EMAIL}}";
+    if (APP_NAME && !APP_NAME.startsWith('{{')) {
+      document.getElementById('app-name').textContent = APP_NAME + ' — Privacy Policy';
+    }
+    if (SUPPORT_EMAIL && !SUPPORT_EMAIL.startsWith('{{')) {
+      document.getElementById('support-email').textContent = SUPPORT_EMAIL;
+      document.getElementById('support-email-2').textContent = SUPPORT_EMAIL;
+    }
+  </script>
+</body>
+</html>

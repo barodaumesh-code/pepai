@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1a1a1a; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 18px; margin-top: 32px; }
+    .updated { color: #666; font-size: 13px; }
+    .highlight { background: #fff8e1; padding: 12px 16px; border-radius: 8px; border-left: 3px solid #f5a623; }
+  </style>
+</head>
+<body>
+  <h1 id="app-name">Terms of Use</h1>
+  <p class="updated">Last updated: <span id="date"></span></p>
+
+  <div class="highlight">
+    <strong>This app is a personal tracking and organization tool. It is not a medical device
+    and does not provide medical advice, diagnosis, or treatment. Nothing in this app should
+    replace guidance from a licensed healthcare provider.</strong>
+  </div>
+
+  <h2>What this app does</h2>
+  <p>
+    This app lets you log and organize information you provide — inventory, doses, schedules,
+    weight, symptoms, and sleep — for your own personal reference. Calculators in the app
+    perform arithmetic on numbers you enter; they do not recommend amounts.
+  </p>
+
+  <h2>What this app does not do</h2>
+  <ul>
+    <li>It does not diagnose any condition</li>
+    <li>It does not recommend doses, protocols, or treatment plans</li>
+    <li>It does not facilitate the purchase or sourcing of any substance</li>
+    <li>It is not a substitute for professional medical advice</li>
+  </ul>
+
+  <h2>Your responsibility</h2>
+  <p>
+    You are solely responsible for decisions you make regarding any substance, dose, or
+    schedule. Always consult a qualified healthcare professional before starting, stopping, or
+    changing any regimen.
+  </p>
+
+  <h2>Account & data</h2>
+  <p>
+    You're responsible for keeping your account credentials secure. See our
+    <a href="./privacy.html">Privacy Policy</a> for details on how your data is handled.
+  </p>
+
+  <h2>Changes to these terms</h2>
+  <p>We may update these terms from time to time. Continued use of the app after changes constitutes acceptance of the updated terms.</p>
+
+  <h2>Contact</h2>
+  <p>Questions: <span id="support-email">support@example.com</span></p>
+
+  <script>
+    document.getElementById('date').textContent = new Date().toLocaleDateString();
+    const APP_NAME = "{{APP_NAME}}";
+    const SUPPORT_EMAIL = "{{SUPPORT_EMAIL}}";
+    if (APP_NAME && !APP_NAME.startsWith('{{')) {
+      document.getElementById('app-name').textContent = APP_NAME + ' — Terms of Use';
+    }
+    if (SUPPORT_EMAIL && !SUPPORT_EMAIL.startsWith('{{')) {
+      document.getElementById('support-email').textContent = SUPPORT_EMAIL;
+    }
+  </script>
+</body>
+</html>
